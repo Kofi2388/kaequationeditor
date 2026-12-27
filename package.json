@@ -1,0 +1,33 @@
+{
+  "name": "kaequationeditor",
+  "version": "1.0.0",
+  "description": "KAequationeditor: a MathType-style equation editor add-in for Microsoft Word",
+  "scripts": {
+    "dev-server": "node server.js",
+    "start": "office-addin-debugging start manifest.xml desktop --app word",
+    "start:web": "office-addin-debugging start manifest.xml web --app word",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "certs": "office-addin-dev-certs install",
+    "icons": "node make-icons.js",
+    "preview": "node server.js --http",
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mathjax": "^3.2.2",
+    "mathlive": "^0.98.6"
+  },
+  "devDependencies": {
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^3.0.1",
+    "office-addin-manifest": "^3.0.1"
+  },
+  "private": true,
+  "config": {
+    "dev_server_port": 3000
+  }
+}

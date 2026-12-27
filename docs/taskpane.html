@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAequationeditor</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<header>
+  <h1>KAequationeditor</h1>
+  <p id="host" class="note">Loading…</p>
+</header>
+
+<section class="actions">
+  <button class="pri" id="insert" title="Insert the equation at the cursor (Ctrl+Enter)">Insert into Word</button>
+  <button id="edit" title="Load the selected equation back into the editor">Edit selected</button>
+  <button id="pic" title="Insert as a picture instead of an editable equation">Insert as picture</button>
+  <div class="opts">
+    <label>Insert as
+      <select id="mode">
+        <option value="display">Display (own line)</option>
+        <option value="numbered">Right-numbered display</option>
+        <option value="inline">Inline (in text)</option>
+      </select>
+    </label>
+    <label>Style
+      <select id="style">
+        <option value="mathtype">MathType (Times New Roman)</option>
+        <option value="word">Word (Cambria Math)</option>
+      </select>
+    </label>
+    <label>Size
+      <select id="size">
+        <option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option>
+      </select>
+    </label>
+  </div>
+  <button id="renum" title="Renumber every right-numbered equation in the document">Update equation numbers</button>
+</section>
+
+<section class="pal" aria-label="Templates and symbols">
+  <div class="tabs" id="ptabs" role="tablist"></div>
+  <div class="grid" id="pgrid"><span class="note">Loading palettes…</span></div>
+</section>
+
+<section class="ed">
+  <div class="bar">
+    <button id="undo" title="Undo">Undo</button>
+    <button id="redo" title="Redo">Redo</button>
+    <button id="clear">Clear</button>
+    <span id="swatches" class="bar" aria-label="Colour"></span>
+  </div>
+  <div class="sheet"><math-field id="mf" math-virtual-keyboard-policy="manual" aria-label="Equation"></math-field></div>
+  <p class="note">Type <kbd>/</kbd> for a fraction, <kbd>^</kbd> superscript, <kbd>_</kbd> subscript, <kbd>Tab</kbd> next box. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> inserts.</p>
+  <p class="msg" id="msg" role="status"></p>
+  <details>
+    <summary>LaTeX source</summary>
+    <textarea id="latex" spellcheck="false" aria-label="LaTeX source"></textarea>
+    <button id="cpLatex">Copy LaTeX</button>
+  </details>
+</section>
+
+<section class="lib">
+  <h2>Recent</h2>
+  <div class="cards" id="recent"></div>
+  <h2>Examples</h2>
+  <div class="cards" id="examples"></div>
+</section>
+
+<script>window.MathJax={loader:{load:['[tex]/color']},tex:{packages:{'[+]':['color']},macros:{placeholder:['{\\color{gray}\\square}',1]}},svg:{fontCache:'none'},startup:{typeset:false}};</script>
+<script src="lib/mathjax/tex-svg.js"></script>
+<script src="lib/mathlive/mathlive.min.js"></script>
+<script type="module" src="taskpane.js"></script>
+</body>
+</html>
