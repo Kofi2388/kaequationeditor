@@ -26,63 +26,53 @@ with Word's own tools as well as with KAequationeditor.
 - **Insert as picture** for places that need an image instead.
 - Recent equations and examples to start from.
 
-## Requirements
+## Install it in Word
 
-- Word 2016 or later on Windows or Mac, Microsoft 365, or Word on the web.
-- [Node.js](https://nodejs.org) 18 or later.
+KAequationeditor is hosted at **https://kofi2388.github.io/kaequationeditor**, so nothing has to
+run on your computer while you use it.
 
-## Run it in Word (Windows desktop)
-
-Open a terminal in this folder and run:
-
-```powershell
-npm install
-```
+**Word on Windows:** double-click **Install KAequationeditor in Word.cmd** (in the folder above this
+one), then restart Word. It needs [Node.js](https://nodejs.org) for this one-time setup. To remove it,
+double-click **Uninstall KAequationeditor from Word.cmd**. Or, from this folder:
 
 ```powershell
-npm start
+npx office-addin-dev-settings register manifest-hosted.xml
 ```
 
-The first time, `npm start` asks you to trust a development certificate for `https://localhost:3000`;
-accept it. It then starts the local server, opens Word and loads the add-in. Find it at
-**Insert › KAequationeditor › Equation**.
+**Word on the web or Mac:** go to **Insert › Add-ins › More Add-ins › My Add-ins › Upload My Add-in**
+and choose `manifest-hosted.xml` (also at https://kofi2388.github.io/kaequationeditor/manifest.xml).
 
-When you're done:
+**For other people in an organisation:** an admin can deploy `manifest-hosted.xml` from the Microsoft 365
+admin center (Settings › Integrated apps › Upload custom apps).
+
+Find it in Word at **Insert › KAequationeditor › Equation**.
+
+## Update the hosted version
+
+Change the files in `src/`, then:
 
 ```powershell
-npm stop
+npm run build -- https://kofi2388.github.io/kaequationeditor
 ```
 
-The add-in loads its page from your own computer, so the server has to be running while you use it.
-Run `npm start` again next time.
+and commit and push. `docs/` is the folder GitHub Pages serves; the site updates a minute or two later.
+Word may keep an old copy cached: restart Word to pick up changes.
 
-## Word on the web
+## Work on it locally
 
-Run `npm run dev-server` and leave it running. In Word on the web, go to **Insert › Add-ins › More Add-ins ›
-My Add-ins › Upload My Add-in** and choose `manifest.xml`.
-
-## Other commands
-
-| Command | What it does |
-| --- | --- |
-| `npm run validate` | Checks `manifest.xml` |
-| `npm run preview` | Opens the editor in an ordinary browser at http://localhost:3001 (inserting needs Word) |
-| `npm run icons` | Redraws the ribbon icons in `assets/` |
-
-## Using it without the local server
-
-To install it for other people, or without running `npm start`, host the `src/`, `assets/` and
-library files on any HTTPS web host, then replace every `https://localhost:3000` in `manifest.xml`
-with that address. Share the manifest through Microsoft 365 admin center (Integrated apps) or a
-shared network folder catalog.
+Requires Node.js 18 or later. `npm install`, then `npm start` runs it from https://localhost:3000 (the
+first time it asks you to trust a development certificate) and opens Word with `manifest.xml`.
+`npm stop` stops it. `npm run preview` opens the editor in an ordinary browser at http://localhost:3001,
+and `npm run validate` checks the manifest.
 
 ## Files
 
-- `manifest.xml`: tells Word about the add-in (name, ribbon button, page address).
+- `manifest-hosted.xml`: tells Word about the hosted add-in (name, ribbon button, address).
+- `manifest.xml`: the same, pointing at https://localhost:3000 for local work.
+- `docs/`: the built site that GitHub Pages serves. `build.js` makes it.
 - `src/taskpane.html`, `src/taskpane.css`, `src/taskpane.js`: the editor.
 - `src/palettes.js`: the template and symbol buttons. Add your own here.
 - `server.js`: the local HTTPS server.
-
 - `src/omml.js`: turns the equation into a Word equation (OMML) in MathType or Word style.
 - `src/ooxml.js`: wraps it for Word as display, inline or right-numbered.
 
